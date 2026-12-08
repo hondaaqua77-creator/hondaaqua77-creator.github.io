@@ -35,6 +35,7 @@ document.getElementById('fBody').value
 var href = 'mailto:akihabara@aqua-homes.jp'
 + '?subject=' + encodeURIComponent(subject)
 + '&body=' + encodeURIComponent(lines.join('\n'));
+if (window.gtag) gtag('event', 'generate_lead', { form_type: type, method: 'mail_form' });
 status.textContent = 'メールアプリを開きます。内容をご確認のうえ、そのまま送信してください。開かない場合は akihabara@aqua-homes.jp へ直接メール、またはお電話（03-5821-7277）でご相談ください。';
 window.location.href = href;
 });
